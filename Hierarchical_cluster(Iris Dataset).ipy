@@ -1,0 +1,539 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "8ccf8bb1-6320-46ba-bae4-606d17b08a70",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd \n",
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "c97b7152-6c03-4b78-a158-195759b52307",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df = pd.read_csv(\"Iris.csv\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "089811d6-3ce7-4c98-b1d7-d0fb6900ed6c",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Id</th>\n",
+       "      <th>SepalLengthCm</th>\n",
+       "      <th>SepalWidthCm</th>\n",
+       "      <th>PetalLengthCm</th>\n",
+       "      <th>PetalWidthCm</th>\n",
+       "      <th>Species</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>5.1</td>\n",
+       "      <td>3.5</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2</td>\n",
+       "      <td>4.9</td>\n",
+       "      <td>3.0</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>3</td>\n",
+       "      <td>4.7</td>\n",
+       "      <td>3.2</td>\n",
+       "      <td>1.3</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>4</td>\n",
+       "      <td>4.6</td>\n",
+       "      <td>3.1</td>\n",
+       "      <td>1.5</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>5</td>\n",
+       "      <td>5.0</td>\n",
+       "      <td>3.6</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   Id  SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm      Species\n",
+       "0   1            5.1           3.5            1.4           0.2  Iris-setosa\n",
+       "1   2            4.9           3.0            1.4           0.2  Iris-setosa\n",
+       "2   3            4.7           3.2            1.3           0.2  Iris-setosa\n",
+       "3   4            4.6           3.1            1.5           0.2  Iris-setosa\n",
+       "4   5            5.0           3.6            1.4           0.2  Iris-setosa"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "0747adb1-53d5-44d4-a886-2a2c7f63b13c",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(150, 6)"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "fdc49d07-a8b8-4b24-aed0-2262abfd5f59",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class 'pandas.core.frame.DataFrame'>\n",
+      "RangeIndex: 150 entries, 0 to 149\n",
+      "Data columns (total 6 columns):\n",
+      " #   Column         Non-Null Count  Dtype  \n",
+      "---  ------         --------------  -----  \n",
+      " 0   Id             150 non-null    int64  \n",
+      " 1   SepalLengthCm  150 non-null    float64\n",
+      " 2   SepalWidthCm   150 non-null    float64\n",
+      " 3   PetalLengthCm  150 non-null    float64\n",
+      " 4   PetalWidthCm   150 non-null    float64\n",
+      " 5   Species        150 non-null    object \n",
+      "dtypes: float64(4), int64(1), object(1)\n",
+      "memory usage: 7.2+ KB\n"
+     ]
+    }
+   ],
+   "source": [
+    "df.info()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "bcd54c81-a925-401a-9ca9-6cab6832e160",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "150"
+      ]
+     },
+     "execution_count": 8,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.Id.nunique()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "c9876825-4335-4a93-982d-24669345ba81",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Id</th>\n",
+       "      <th>SepalLengthCm</th>\n",
+       "      <th>SepalWidthCm</th>\n",
+       "      <th>PetalLengthCm</th>\n",
+       "      <th>PetalWidthCm</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>count</th>\n",
+       "      <td>150.000000</td>\n",
+       "      <td>150.000000</td>\n",
+       "      <td>150.000000</td>\n",
+       "      <td>150.000000</td>\n",
+       "      <td>150.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>mean</th>\n",
+       "      <td>75.500000</td>\n",
+       "      <td>5.843333</td>\n",
+       "      <td>3.054000</td>\n",
+       "      <td>3.758667</td>\n",
+       "      <td>1.198667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>std</th>\n",
+       "      <td>43.445368</td>\n",
+       "      <td>0.828066</td>\n",
+       "      <td>0.433594</td>\n",
+       "      <td>1.764420</td>\n",
+       "      <td>0.763161</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>min</th>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>4.300000</td>\n",
+       "      <td>2.000000</td>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>0.100000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>25%</th>\n",
+       "      <td>38.250000</td>\n",
+       "      <td>5.100000</td>\n",
+       "      <td>2.800000</td>\n",
+       "      <td>1.600000</td>\n",
+       "      <td>0.300000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>50%</th>\n",
+       "      <td>75.500000</td>\n",
+       "      <td>5.800000</td>\n",
+       "      <td>3.000000</td>\n",
+       "      <td>4.350000</td>\n",
+       "      <td>1.300000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>75%</th>\n",
+       "      <td>112.750000</td>\n",
+       "      <td>6.400000</td>\n",
+       "      <td>3.300000</td>\n",
+       "      <td>5.100000</td>\n",
+       "      <td>1.800000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>max</th>\n",
+       "      <td>150.000000</td>\n",
+       "      <td>7.900000</td>\n",
+       "      <td>4.400000</td>\n",
+       "      <td>6.900000</td>\n",
+       "      <td>2.500000</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "               Id  SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm\n",
+       "count  150.000000     150.000000    150.000000     150.000000    150.000000\n",
+       "mean    75.500000       5.843333      3.054000       3.758667      1.198667\n",
+       "std     43.445368       0.828066      0.433594       1.764420      0.763161\n",
+       "min      1.000000       4.300000      2.000000       1.000000      0.100000\n",
+       "25%     38.250000       5.100000      2.800000       1.600000      0.300000\n",
+       "50%     75.500000       5.800000      3.000000       4.350000      1.300000\n",
+       "75%    112.750000       6.400000      3.300000       5.100000      1.800000\n",
+       "max    150.000000       7.900000      4.400000       6.900000      2.500000"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.describe()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "0d3c1b40-1a96-4cd4-9569-f537372c859d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "flowerdata = df.iloc[:, 1:6]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "61543ea0-c579-4b37-a6ff-29540936ecd8",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>SepalLengthCm</th>\n",
+       "      <th>SepalWidthCm</th>\n",
+       "      <th>PetalLengthCm</th>\n",
+       "      <th>PetalWidthCm</th>\n",
+       "      <th>Species</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>5.1</td>\n",
+       "      <td>3.5</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>4.9</td>\n",
+       "      <td>3.0</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>4.7</td>\n",
+       "      <td>3.2</td>\n",
+       "      <td>1.3</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>4.6</td>\n",
+       "      <td>3.1</td>\n",
+       "      <td>1.5</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>5.0</td>\n",
+       "      <td>3.6</td>\n",
+       "      <td>1.4</td>\n",
+       "      <td>0.2</td>\n",
+       "      <td>Iris-setosa</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm      Species\n",
+       "0            5.1           3.5            1.4           0.2  Iris-setosa\n",
+       "1            4.9           3.0            1.4           0.2  Iris-setosa\n",
+       "2            4.7           3.2            1.3           0.2  Iris-setosa\n",
+       "3            4.6           3.1            1.5           0.2  Iris-setosa\n",
+       "4            5.0           3.6            1.4           0.2  Iris-setosa"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "flowerdata.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "e277ae60-6100-4444-8145-1f1ec85b6dd2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from scipy.cluster.hierarchy import dendrogram, linkage"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "d0ba46d0-a26f-48e3-8d01-ec6180d54ab1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "link_method = linkage(flowerdata.iloc[:, 1:4], method = 'average')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "ce154e15-6cb9-4301-9725-d49db7864ddf",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([  1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,\n",
+       "        14,  15,  16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,\n",
+       "        27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  37,  38,  39,\n",
+       "        40,  41,  42,  43,  44,  45,  46,  47,  48,  49,  50,  51,  52,\n",
+       "        53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  63,  64,  65,\n",
+       "        66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,\n",
+       "        79,  80,  81,  82,  83,  84,  85,  86,  87,  88,  89,  90,  91,\n",
+       "        92,  93,  94,  95,  96,  97,  98,  99, 100, 101, 102, 103, 104,\n",
+       "       105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117,\n",
+       "       118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130,\n",
+       "       131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,\n",
+       "       144, 145, 146, 147, 148, 149, 150], dtype=int64)"
+      ]
+     },
+     "execution_count": 25,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "labelList = np.array(df.Id)\n",
+    "labelList"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "6bd44ab7-44fc-4050-8226-ced09ed5aa0c",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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IowAAABLEUYAAIClCCMAAMBShBEAAGApwggAALAUYQQAAFiKMAIAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCnCCAAAsBRhBAAAWIowAgAALEUYAQAAliKMAAAASxFGAACApQgjAADAUoQRAABgKcIIAACwFGEEAABYijACAAAsRRgBAACWIowAAABLEUYAAIClCCMAAMBShBEAAGApwggAALAUYQQAAFiKMAIAACxFGAEAAJbyKIxkZ2fr4osvVvv27dWtWzdde+212rt3r9t58vPzZbPZ6g2ffvppsyoOAABCg0dhpKCgQDNnztT27du1efNm1dbWavz48aqsrGx03r1796q0tNQ+9O3b1+tKAwCA0BHuycQbN250ev7CCy+oW7du2rFjh0aNGuV23m7duqlDhw4eVxAAAIS2ZvUZKS8vlyR16tSp0WmHDRumxMREjR07Vnl5eW6nra6uVkVFhdMAAABCk9dhxBijefPm6fLLL9fgwYMbnC4xMVHLly9Xbm6u1q1bp/79+2vs2LHaunVrg/NkZ2crPj7ePqSkpHhbTQAA0MJ5dJjG0axZs/TRRx/p/fffdztd//791b9/f/vzjIwMlZSUaPHixQ0e2snKytK8efPszysqKggkAACEKK9aRu666y69+eabysvLU3JyssfzjxgxQp999lmDr0dFRSkuLs5pAAAAocmjlhFjjO666y69/vrrys/PV+/evb0qtKioSImJiV7NCwAAQotHYWTmzJl66aWX9D//8z9q3769ysrKJEnx8fGKiYmRdO4Qy/79+7V69WpJUk5Ojnr16qW0tDTV1NRozZo1ys3NVW5uro9XBQAABCOPwsjSpUslSWPGjHEa/8ILL+jmm2+WJJWWlqq4uNj+Wk1NjebPn6/9+/crJiZGaWlpWr9+vTIzM5tXcwAAEBI8PkzTmFWrVjk9X7BggRYsWOBRpQAAQOvBvWkAAIClCCMAAMBShBEAAGApwggAALAUYQQAAFiKMAIAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCnCCAAAsBRhBAAAWIowAgAALEUYAQAAliKMAAAASxFGAACApQgjAADAUoQRAABgKcIIAACwFGEEAABYijACAAAsRRgBAACWIowAAABLEUYAAIClCCMAAMBShBEAAGApwggAALAUYQQAAFiKMAIAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCmPwkh2drYuvvhitW/fXt26ddO1116rvXv3NjpfQUGBhg8frujoaF1wwQVatmyZ1xUGAAChxaMwUlBQoJkzZ2r79u3avHmzamtrNX78eFVWVjY4z759+5SZmamRI0eqqKhICxcu1OzZs5Wbm9vsygMAgOAX7snEGzdudHr+wgsvqFu3btqxY4dGjRrlcp5ly5YpNTVVOTk5kqSBAweqsLBQixcv1uTJk72rNQAACBnN6jNSXl4uSerUqVOD02zbtk3jx493GjdhwgQVFhbq9OnTLueprq5WRUWF0wAAAEKT12HEGKN58+bp8ssv1+DBgxucrqysTAkJCU7jEhISVFtbq0OHDrmcJzs7W/Hx8fYhJSXF22oCAIAWzuswMmvWLH300Ud6+eWXG53WZrM5PTfGuBxfJysrS+Xl5fahpKTE22oCAIAWzqM+I3Xuuusuvfnmm9q6dauSk5PdTtu9e3eVlZU5jTt48KDCw8PVuXNnl/NERUUpKirKm6oBAIAg41HLiDFGs2bN0rp167Rlyxb17t270XkyMjK0efNmp3GbNm1Senq6IiIiPKstAAAIOR6FkZkzZ2rNmjV66aWX1L59e5WVlamsrEwnT560T5OVlaWpU6fan8+YMUNfffWV5s2bpz179mjlypVasWKF5s+f77u1AAAAQcujMLJ06VKVl5drzJgxSkxMtA+vvvqqfZrS0lIVFxfbn/fu3VsbNmxQfn6+hg4dqkceeUTPPPMMp/UCAABJHvYZqet46s6qVavqjRs9erR27tzpSVEAAKCV4N40AADAUoQRAABgKcIIAACwFGEEAABYijACAAAsRRgBAACWIowAAABLEUYAAIClCCMAAMBShBEAAGApwggAALAUYQQAAFiKMAIAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCnCCAAAsBRhBAAAWIowAgAALEUYAQAAlgq3ugIAXDPG6GTtSaurgSaqOn3G4fFJyRZmYW3QVDHhMbLZbFZXo9UjjAAtkDFGU9+eql3f7rK6KmgiczZC0iOSpDH/PVq2NqetrRCaZFi3YXrxqhcJJBYjjAAt0MnakwSRIGNrc1rtB/7K6mrAQ0UHi3Sy9qTaRrS1uiqtGmEEaOHyf5avmPAYq6sBhJSTtSc15r/HWF0NfIcwArRwMeEx/GsDENI4mwYAAFiKMAIAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCnCCAAAsJTHYWTr1q2aNGmSkpKSZLPZ9MYbb7idPj8/Xzabrd7w6aefeltnAAAQQjy+AmtlZaUuvPBC3XLLLZo8eXKT59u7d6/i4uLsz7t27epp0QAAIAR5HEYmTpyoiRMnelxQt27d1KFDB4/nAwAAoS1gfUaGDRumxMREjR07Vnl5eW6nra6uVkVFhdMAAABCk9/DSGJiopYvX67c3FytW7dO/fv319ixY7V169YG58nOzlZ8fLx9SElJ8Xc1AQCARfx+197+/furf//+9ucZGRkqKSnR4sWLNWrUKJfzZGVlad68efbnFRUVBBIAAEKUJaf2jhgxQp999lmDr0dFRSkuLs5pAAAAocmSMFJUVKTExEQrigYAAC2Mx4dpTpw4oc8//9z+fN++fdq1a5c6deqk1NRUZWVlaf/+/Vq9erUkKScnR7169VJaWppqamq0Zs0a5ebmKjc313drAQAAgpbHYaSwsFBXXHGF/Xld345p06Zp1apVKi0tVXFxsf31mpoazZ8/X/v371dMTIzS0tK0fv16ZWZm+qD6AAAg2HkcRsaMGSNjTIOvr1q1yun5ggULtGDBAo8rBgAAWgfuTQMAACxFGAEAAJYijAAAAEsRRgAAgKUIIwAAwFKEEQAAYCnCCAAAsBRhBAAAWIowAgAALEUYAQAAliKMAAAASxFGAACApQgjAADAUoQRAABgKcIIAACwFGEEAABYijACAAAsRRgBAACWIowAAABLEUYAAIClCCMAAMBS4VZXwC+MkU5X+XaZNWccHldJCvPt8iPaSjabb5cJAEAQCL0wYoy0coJU8oGPlxsl6YVzjx/vI9mqfbv8lBHSrRsJJACAVif0wsjpKt8HEUltbdX6MvoGny/XrmT7ubpHxvqvDADwI2OMTtaetLoaTeJYz2Cpc52Y8BjZQuyPa+iFEUfzP5ci21pdC/dqqqTFfayuBQA0izFGU9+eql3f7rK6Kh4b899jrK6CR4Z1G6YXr3oxpAJJaIeRyLa0NABAAJysPRmUQSQYFR0s0snak2ob0cL/bHsgtMMIACDg8n+Wr5jwGKurEXJO1p4MulacpiKMAAB8KiY8JqT+tcP/CCNolVp6R7tg61wXih3qAAQOYQStTrB1tAuGZtlQ7FAHIHC4AitaHTra+V5dhzoA8AYtI2jV6GjXPKHcoQ7wJV8cGvbH4duWcoiVMIJWjY52APzNH4eGffUnoKUcYuUwDQAAftSSDw23lEOstIwAABAgLeXQcEs7xOpxy8jWrVs1adIkJSUlyWaz6Y033mh0noKCAg0fPlzR0dG64IILtGzZMm/qCgBAUKs7NGz10BICkSOPw0hlZaUuvPBCPfvss02aft++fcrMzNTIkSNVVFSkhQsXavbs2crNzfW4sgAAIPR4fJhm4sSJmjhxYpOnX7ZsmVJTU5WTkyNJGjhwoAoLC7V48WJNnjzZ0+IBAECI8XsH1m3btmn8+PFO4yZMmKDCwkKdPn3a5TzV1dWqqKhwGgAAQGjyexgpKytTQkKC07iEhATV1tbq0KFDLufJzs5WfHy8fUhJSfF3NQEAgEUCcmrv+ecvG2Ncjq+TlZWl8vJy+1BSUuL3OgIAAGv4/dTe7t27q6yszGncwYMHFR4ers6dO7ucJyoqSlFRUf6uGgAAaAH83jKSkZGhzZs3O43btGmT0tPTFRER4e/iAQBAC+dxGDlx4oR27dqlXbt2STp36u6uXbtUXFws6dwhlqlTp9qnnzFjhr766ivNmzdPe/bs0cqVK7VixQrNnz/fN2sAAACCmseHaQoLC3XFFVfYn8+bN0+SNG3aNK1atUqlpaX2YCJJvXv31oYNGzR37lz98Y9/VFJSkp555hlO6wUAAJK8CCNjxoyxd0B1ZdWqVfXGjR49Wjt37vS0KAAA0ApwozwAAGApbpQHtCLGGJ/eodNxWf6482dMeIzltzYH4H+EEaCVMMZo6ttT/XYrc3/cAXRYt2F68aoXCSRAiOMwDdBKnKw96bcg4i9FB4v80uICoGWhZQRohfJ/lt/ibiHu6GTtSb+0tABomQgjQCsUEx6jthFtra4GAEjiMA0AALAYYQQAAFiKwzTeMkY6XdX85dRUuX7srYi2EmceAACCCGHEG8ZIKydIJR/4drmL+zR/GSkjpFs3EkiAVsLX147xlr+vOeMprlETXAgj3jhd5fsg4isl28/VLzLW6poA8DN/XzvGWy3hTCiuURNcCCPNNf9zKbIFnJVQU+WblhUAQSMYrx0TKHXXqOGsseBAGGmuyLa0QviYv5udA9WcTDMxAqmlXzsmULhGTXAijKBFCXSzsz+/tGgmRiBx7RgEM07tRYsSSs3OXMocAJqGlhG0WMHa7EwzMQB4hjCCFotmZwBoHThMAwAALEXLCACgxfL07Dpvz5bj7DdrEUYAAC1Sc8+u86TvFme/WYvDNACAFimQZ9dx9pu1aBkBmsCTpuLmXFSNpmLANX+dXcfZby0DYQRoRHOaij39kqOpGHCNs+tCG2EEaIQVTcV86QLwVCBacP3VeksYATxAUzGAlihQLbj+ar0ljAAeoKkYvuKLG0L646aP9FsKToFqwfVX6y1hpCUzRjpd1bRpa6pcP26KiLYSXz5AwPjjhpC+almj31Lw80cLrr9bbwkjLZUx0soJUskHns+7uI9n06eMkG7dSCABAqQl3xCSfkvBLxhbcAkjLdXpKu+CiDdKtp8rLzI2MOUBsGspN4Sk3xKsRBgJBvM/lyL9kHJrqjxvRQHgU/78F+ttv5SWcHYFWhfCSDCIbEurBYKCLzplSu47ZhpjdOrMKY+X6WnrQ7D/yAb72RVoXQgjAHzCH50yJd91zPRUsP/IBvvZFWhdCCMAfKIld8r0Rij9yAbj2RVoXQgj8Ctu/906BeLicG//x9seldHUaUPxRzYYz65A60IYgd9w++/WKxA/fp2iO/EDC4SINlZXAKGL238DAJrCq5aRJUuW6PHHH1dpaanS0tKUk5OjkSNHupw2Pz9fV1xxRb3xe/bs0YABA7wpHkGIe7oAABricRh59dVXNWfOHC1ZskSXXXaZnnvuOU2cOFGffPKJUlNTG5xv7969iouLsz/v2rWrdzVGUOKYNQCgIR4fpnnyySd12223afr06Ro4cKBycnKUkpKipUuXup2vW7du6t69u30ICwtrcNrq6mpVVFQ4DQAAIDR5FEZqamq0Y8cOjR8/3mn8+PHj9fe//93tvMOGDVNiYqLGjh2rvLw8t9NmZ2crPj7ePqSkpHhSTQAAEEQ8CiOHDh3SmTNnlJCQ4DQ+ISFBZWVlLudJTEzU8uXLlZubq3Xr1ql///4aO3astm7d2mA5WVlZKi8vtw8lJSWeVBMAAAQRrzqwnn/6pDGmwVMq+/fvr/79+9ufZ2RkqKSkRIsXL9aoUaNczhMVFaWoqChvqgYAAIKMRy0jXbp0UVhYWL1WkIMHD9ZrLXFnxIgR+uyzzzwpGgAAhCiPwkhkZKSGDx+uzZs3O43fvHmzLr300iYvp6ioSImJiZ4UDQAAQpTHh2nmzZunm266Senp6crIyNDy5ctVXFysGTNmSDrX32P//v1avXq1JCknJ0e9evVSWlqaampqtGbNGuXm5io3N9e3awKPHT9xQu2trgQAoNXzOIz8/Oc/1+HDh/Xwww+rtLRUgwcP1oYNG9SzZ09JUmlpqYqLi+3T19TUaP78+dq/f79iYmKUlpam9evXKzMz03drAa8UFhaq/uXoYIWzZ89aXQUAsIxXHVh/+ctf6pe//KXL11atWuX0fMGCBVqwYIE3xcDPzp45Y3UV8J3PP//c/vjMmTNShO/LoJ8WgJaKe9O0YkOHDbO6CvjO6dOn7Y/91Ury5Zdf+mW5ANBchJFWrFPHjlZXAd/p27ev/XFEhB+aRSR1ZH83yalTp+yPjx49amFNgNaDMNKK7dq1y+oq4DuRkZF+L+Oiiy7yexmh4Pjx4/bH5eXlFtYEaD0II63Yt99+a3UV8J3Dhw/bHxtj/FJGmzZ83Juic+fO9sfBfAkCf72PAH/g26mZgvkD3yM52eoq4Dv79++3P66pqbGwJnAMbcF8Jej//d//DVhZnA2G5iKMeOHosWP2x44/IsHmyJEjVlcB3+nWrZv9cSAO2SD0BbLl84MPPghYWQhNhJFW7G/vv291FfAdx0MDDd3nCYFx4sQJ++ODBw9aWJPmCWRrRUM3SgWaijDihY4dOtgf9+jRw7qKNFPXrt0anwgB4XgNEMfTfP1Vhr8Fc8dPx7NpTp48aWFNmieQfYSCuW8NWgbCSDMF87/YkaNGWl2FoFBZWWl/7K+m77CwMPtjf/2IBPI6I9u2bQtYWb7m2EqVHMT9qgJ5Kvcll1wSsLIQmggjrdhXXASrSaqqquyPHU/79CXH64w4BhNfCuSPU3V1dcDK8jXHPxj+2heBEB8fH7CyduzYEbCyEJoII61YbLt2VlchKDj+OAXzabeBvM7IMK7ua7lAtoR9/fXXASsLoYkw0ooNHDjQ6ioEhejoaPvjdn4KcI5nNgVz4KmTmpoasLJ8zbFVp6Kiwi9llJaW2h/7a38HsmXE8WwwwBuEkVbso48+sroKQcExgCQkJPilDMd/llxnxFqOAcRfp7879j3y1/5OT0/3y3JdycjICFhZCE2EkVasyqFjJqwVGxtrf+yve9OgaRz71vjrH7/jWXj+uq5MIO+rw9V90Vy8g7zgeP5+MHfUq609Y3UVfCqYrwnheAppbW2thTWBYx8hf50tF4jrymx8Z6NflmuVYP58+6vjeyghjHjhsEPTbWlp8F7s538/CtzlogPhiy++8MtyHa+Z4a+Oeo79UsLDw/1SBprG8dDMgQMHLKxJ85QF8XeTK/76fAeCY2fiYP4D60+EES/Etv2/JvX2ce0trEnzBPOl7F2Ji4vzy3Idt9OePXv8UoZjUz1N3tZy7FDqeAE0XwrEReFC7Ywmf32+A8Gx7hyGdY1vPS+0bRtjf9y5UycLa9I8sW3bWl0Fn/LX2UGO/2T89eP0vsOl+YP56qWhwLFlyrEvjy8VFxfbH/vrn/Lo0aP9slyrBPPZfz179rQ/5s+Ga2yVViwpKcnqKviUv469p6Sk2B/369fPL2U4/iCFwj+nYL6LayeHPxj+ut1DB4dbSvhrfwfzBdtcCearXaNxhJFWjITeNI6Xg/dXRzTHYBgKX7rbt2+3ugpeczzVttJPZ5w5BtxQ+BwGc/hEyxD8nwJ4rUcQ33cjkBzPdPHXRbC+973v2R9HRUX5pYxACuaOn451//zzzy2sSfMEsqNkMN+LCC0DYcQLVVX/9+N02E8XRQqE6KjoxieC02mYvXr18ksZjmEkFP4pB/MhQMfrcxw6dMjCmjTPSy+9FLCygvm0W7QMwf+tZ4HKKodm+4rgPX98/zehdTaNvziGEX/1IQiFQzOOgvkuro6dDf3VRygQAtk6Fcx3N0bLQBjxQieHKzQmJna3sCbNs+3vf7e6CkHB8QyaEydOWFiT4OGvs44CwfGeLo7BJNgE8nLwaWlpASsLoYkw4gXHXurBfHz/PYfTSdGwvXv32h9v3brVL2W88sor9sfB/ENe529/+5vVVfCa431jHPe9L+3bt8/+2F+dP/11WrIrf+ePDZqJMNKKVYfAj14gOHZg9VenQMe7uIZC60swr4PjFVj91WfEcfv46/L//joTyJVg3t9oGQgjrVjXrl2trkJQuPjii+2PMzMz/VLGtddea3/cpUsXv5QRSIMGDbK6Cl7r06eP/fFFF13klzIuuOAC+2N/3ShvwIABflmuK8G8v9EyEEZasfZBfHnlQHK8KJW/LkkdiA6Agfz3GswdPx0Pw8bExLiZ0nuBOIQSyE6lodYBG4FHGGnFdu/ebXUVgkJJSYn9cVFRkV/KePfdd+2P/XUoqLCw0C/LDTWB2N+hJpCnESM0EUZaMf7NNI3jMX1/BYXTp0+7LM+Xzpw545flhppA7O9Q4/j+BbxBGGnFbp52s9VVCAq9e/e2P3bsP+JLP/zhD+2P/dWEH2p3cfWXQOzvUDN58mSrq4AgRxhpxZ566kmrqxB0/HXzsUD0IegUxHeYtkqo3WzOXwi6aC7CCAAAsBRhBAAAWIowAgAALOVVGFmyZIl69+6t6OhoDR8+XO+9957b6QsKCjR8+HBFR0frggsu0LJly7yqLAAACD0eh5FXX31Vc+bM0X333aeioiKNHDlSEydOVHFxscvp9+3bp8zMTI0cOVJFRUVauHChZs+erdzc3GZXHs1TVlZmdRUAAFC4pzM8+eSTuu222zR9+nRJUk5Ojt555x0tXbpU2dnZ9aZftmyZUlNTlZOTI0kaOHCgCgsLtXjx4gZPB6uurnY6v7+8vFySVFFR0XgFayqlaqPvZpAi/XBthRApY9rNN+u1H/ivjKrTVTpz8sx3i69QbYTvr58RiDIOlx+2l/Hll18qOcH3V7bc+++99jKOHTum2qjg21bs76YLhW0VCutAGf5fft3vtjHG/YTGA9XV1SYsLMysW7fOafzs2bPNqFGjXM4zcuRIM3v2bKdx69atM+Hh4aampsblPA8++KCRxMDAwMDAwBACQ0lJidt84VHLyKFDh3TmzBklJCQ4jU9ISGiwyb+srMzl9LW1tTp06JASExPrzZOVlaV58+bZn589e1ZHjhxR586duWooAABBwhij48ePKykpye10Hh+mkepfRtwY4zYkuJre1fg6UVFRioqKchrXoUMHL2oKAACsFB8f3+g0HnVg7dKli8LCwuq1ghw8eLBe60ed7t27u5w+PDxcnTt39qR4AAAQgjwKI5GRkRo+fLg2b97sNH7z5s269NJLXc6TkZFRb/pNmzYpPT3d6dbsAACgdfL41N558+bpT3/6k1auXKk9e/Zo7ty5Ki4u1owZMySd6+8xdepU+/QzZszQV199pXnz5mnPnj1auXKlVqxYofnz5/tuLQAAQNDyuM/Iz3/+cx0+fFgPP/ywSktLNXjwYG3YsEE9e/aUJJWWljpdc6R3797asGGD5s6dqz/+8Y9KSkrSM888w10eAQCAJMlmTGMn/wIAAPgP96YBAACWIowAAABLEUYAAIClQiKM/OlPf5LNZlO7du3s486cOaMnn3xSV111lZKTk9W2bVsNHDhQv/rVr3Ts2LEmLffhhx/WoEGDdPbsWUlSr169ZLPZ6g11ZxLVWbFihXr06KHKysoGl71lyxbdeuutGjBggGJjY9WjRw9dc8012rFjh9N0zzzzjEaMGKEuXbooKipKqampuv766/Xxxx83Wl9HBw4csF/Bdu3atU6v7dq1S1dffbVSU1MVExOjTp06KSMjQ2vWrKm3nFGjRmnOnDkNlltaWqr7779fGRkZ6tKli+Li4jR8+HAtX75cZ8443/umKdupoXWbPn26Bg8erA4dOigmJkb9+vXTPffco0OHDjVaxvnLWr16ta6//nr1799fbdq0Ua9evRqsR1FRka699lolJSWpbdu2GjBggB5++GFVVVU5TdezZ0917tzZ4zJuvvlml++xumH79u32aRvbF5Jv37OBLEOS3n//fWVmZqpjx46KiYlR37599cgjjzS6rQYMGOC2vk3dF/n5+U3aD1Jg9kVz3rcnTpzQnDlzlJSUpOjoaA0dOlSvvPJKvemash4VFRW677771K9fP7Vt21Y9evTQT3/603rfSVZ9vptShj++p3y9DsePH9eCBQs0fvx4de3aVTabTYsWLapX7vvvv6/p06dr+PDhioqKks1m05dfftlgPf/whz9owIABioqKUu/evfXQQw/p9OnTAdtODWraXWlarq+//trEx8ebpKQkExsbax9//Phx0759e3PHHXeY1157zeTl5ZknnnjCdOzY0QwaNMhUVVW5Xe7+/ftNbGysee211+zjevbsaS677DKzbds2p+GLL75wmvf06dOmb9++5oEHHmhw+T/5yU/MFVdcYZYsWWLy8/PNa6+9ZkaMGGHCw8PNu+++a5/ugQceMIsWLTKvv/66yc/PNytXrjT9+vUzsbGx5tNPP3VbX0eTJ082SUlJRlK9afLy8swvfvEL8+c//9ls2bLF/PWvfzXXX3+9kWQeeeQRp2nz8/NNRESEvezzy/3rX/9qUlJSzH333WfWr19vNm3aZObOnWvatGljbrnlFo+3U0Prdv3115unn37arF+/3rz77rvmd7/7nYmLizODBg0y1dXVDZbhallXXnmlGTx4sLnxxhtNnz59TM+ePV3W4+OPPzbR0dHmwgsvNK+++qp59913zYMPPmjCwsLMj3/8Y6f6RkdHm7CwMPt2amoZn3/+eb3317Zt20yXLl1Mjx49TG1tbZP3hTG+fc8GqgxjjPnLX/5i2rRpY66//nrz5ptvmi1btpjnn3/ePPTQQ/Zppk2bZmJiYuqVu2vXLrf1beq+yMvLM5LMb37zm3plHD9+3Glaf++L5qyHMcaMGzfOdOjQwSxbtsxs2bLFTJ8+3Ugyf/nLXzxej1GjRpm2bdua3//+92bLli1m9erVpk+fPqZ9+/bmyy+/dLservjy893UMnz9PeWPddi3b5+Jj483o0aNsu+vBx98sF7ZixYtMj179jTXXnutGTNmjJFk9u3b57Kejz76qLHZbCYrK8vk5eWZ3//+9yYyMtLcfvvtAdlO7gR9GPnRj35kJk2aZKZNm+YURmpra82hQ4fqTf/aa68ZSebPf/6z2+UuWLDA9OjRw5w5c8Y+rmfPnubqq69uUr0WL15s4uPjTWVlpcvXDxw4UG/c8ePHTUJCghk7dqzbZX/yySdGkvn1r3/ttr511q5da9q1a2defPFFl2GkIT/4wQ9MSkpKvfGDBw+2v3nPL/fIkSMub4A4c+ZMI8kUFxc7jW9sOzW2bo6WLFliJDmFufPLcLUsx8dXX311g1/q9913n5FkPv/8c6fxd9xxh5Fkjhw54lTftLQ0+3Zqahmu5OfnG0nm/vvvr/eau31hjG/fs4Eq4+uvvzaxsbHmzjvvdLus8z/zTa1vU/dFXRhp6ufFn/uiOeuxfv16I8m89NJLTuPHjRtnkpKSnAJuY+vx2WefuXwv/v3vfzeSzJNPPul2PVzx5ee7qWX4+nvKH+tw9uxZc/bsWWOMMd9++22DYcSxzMcff7zBMHLo0CETHR1t7rjjDqfxjz32mLHZbObjjz8OyPd5Q4L6MM2aNWtUUFCgJUuW1HstLCzM5eXmL7nkEklSSUlJg8utqanRihUrdMMNN6hNG+820ZQpU1RRUeGyKVSSunXrVm9cu3btNGjQILd1k6SuXbtKksLDwxut75EjRzRz5kw99thjSk1N9WgdunTpYi/D0U033aSXXnpJhw8frldux44dXV5Zt267f/31107jG9tOnuyL87fL+WWsWbPG5bKauo/r1uv8+yx06NBBbdq0UWRkpFN9p06dqpdeeknHjx/3+n0knWv+tNlsuvXWW+u95m5feMqX+8LbMqRzh10rKyt17733elVGnYbq25x94Y6/9kVz1+P1119Xu3bt9NOf/tRp/C233KJvvvlGH3zwQZPXw91nQJKio6MbXA9XfPn59qQMX35P+Wsd6g7jNaap74ONGzfq1KlTuuWWW5zG33LLLTLGaO3atX7/Pne7Hh7P0UIcPHhQc+bM0W9/+1slJyc3eb4tW7ZIktLS0hqc5oMPPtDhw4d1xRVX1Htt69atat++vSIiIjRo0CA98cQT9Y6dSefuyTNgwACtX7++yXUrLy/Xzp07XdbtzJkzqq6u1qeffqrp06erW7du9jeVu/rOnj1bvXv31qxZsxot/+zZs6qtrdW3336rJUuW6J133nH5gzBmzBhVVlbq+eefb7Dc823ZskXh4eHq16+f0/jGtpO7dZOk2tpaVVZW6m9/+5t+/etf6/LLL9dll13msoy//OUvTa6vK9OmTVOHDh1055136osvvtDx48f11ltv6bnnntPMmTMVGxvrVN+67ZSfn+9VedK598TatWs1duxY9e7du97rTdkXvnrPBupzsXXrVnXq1Emffvqphg4dqvDwcHXr1k0zZsxQRUWF07QnT55U9+7dFRYWpuTkZM2aNUtHjhxptL6emDlzpsLDwxUXF6cJEybo/fffdzmdv/ZFc9fjn//8pwYOHFjvB3DIkCH215u6Hj179tQ111yjp556Snl5eTpx4oQ+/fRTzZ49296fraH1cMWXn29vy3DkzfdUINbBF+r28/e//32n8YmJierSpYu2bt3q9+9ztzxuS2khJk+ebC699FJ7M1ZTmmy//vprk5CQYNLT0902p/3ud78zkkxZWZnT+F/+8pdm5cqVpqCgwLzxxhtmypQpRpK58cYbXS5nypQpJiEhocnrNGXKFBMeHm4KCwvrvRYVFWUkGUmmX79+5pNPPmm0vm+99ZaJiIgwu3fvNsY03uz8i1/8wl5GZGSkWbJkicvpampqjM1msx+fPL/c873zzjumTZs2Zu7cuQ2ud0PbqaF1M8aYbdu22esryWRmZpqKiooGy2jXrl2j9W3sEMqePXvMgAEDnMqdPXu2/X3oWN+67XTvvfd6VIajpUuXGknm5Zdfdvl6Y/vCl+/ZQH0u+vfvb6Kjo0379u3Nb37zG/ux7ZiYGHPZZZfZt/WTTz5pnnzySbNp0yazadMmc99995m2bduaAQMGmOPHj7t979Rxty927txp7r77bvP666+brVu3mpUrV5qBAweasLAws3HjxnrT+2tfNHc9+vbtayZMmFBv/DfffGPvE+PJetTU1Jjbb7/d6TMwZMiQBvspBOrz7U0Zjrz9ngrEOrg7TOPI3WGa22+/3URFRbmcr1+/fqZv375+/z53JyjDyNq1a01kZKT5+OOP7eMaCyOHDx82Q4YMMd26dTP//ve/3S7/7rvvNjabrd6xVFdmzZplJJmdO3fWe23u3LnGZrOZ06dPN7qc+++/30gyf/jDH1y+vmPHDrNt2zazZs0aM3z4cJOQkGD++c9/NljfY8eOmR49ejgd220sjHz11Vfmww8/NOvXrzczZswwbdq0MY8//rjLaTt27GgGDBjQ6HbasWOHiY+PN5deeqk5deqUy2ncbSd3++LEiRPmww8/NAUFBebpp582iYmJ5gc/+IHL45Vz5841khqtr7sv9X379pk+ffqYyy67zKxdu9YUFBSY3//+9yYuLs7ceuutLuvbsWPHej82noSR9PR007lz5wa3XV0ZTdkXdbx9zwbqc1H3pZidne00Picnx0gymzdvbrDctWvX2vsuNKW+nvbfOXr0qElOTjZDhgxx+bo/9sVdd93VrPXo27evueqqq+qNrwsj52/nxtbjtttuM506dTJPPfWUKSgoMK+++qpJT083vXv3durAev56+Pvz3Zz3bXO+pwKxDr4KI9HR0S7n69evn0lNTfX797k7QXeY5sSJE5o5c6buuusuJSUl6dixYzp27JhqamokSceOHat3atHRo0c1btw47d+/X5s3b9YFF1zgtoyTJ08qIiJCYWFhjdbnxhtvlKR6p/pJ546fGmN06tQpt8t46KGH9Oijj+qxxx5r8HDKRRddpBEjRmjKlCnKy8uTMUYLFy5ssL733XefIiIiNGvWLPs2OnHihCSpqqpKx44dkznvTgCpqalKT09XZmamli5dqjvuuENZWVn69ttvXa5bdXW12+1UVFSkcePGqW/fvtqwYYOioqJcTuduO7nbF7GxsUpPT9eoUaM0e/Zsvf766/rggw/03HPPuSxDUpP3qyu/+tWvVFFRoXfeeUeTJ0/WqFGjdM899ygnJ0crV65UQUFBvfpGR0fr5MmTXpX30UcfqbCwUDfeeGOD266ujMb2hSNv37OB+lzU9fWaMGGC0/iJEydKknbu3Nlgudddd51iY2O1fft2j+rbVB06dNCPfvQjffTRRy73qz/2xYkTJ5q1Hp07d9bhw4frja87nNWpUyeXZbtaj40bN2rFihV67rnnNGfOHI0aNUo/+9nPtHnzZh05csTlqaeB+nx7+75t7vdUINbBFzp37qxTp07VuwyBdO69EBER4ffvc3eCLowcOnRIBw4c0BNPPKGOHTvah5dfflmVlZXq2LGjpkyZYp/+6NGjuvLKK7Vv3z5t3rzZfpzUnS5duqimpqZJ50vX/aC76kR05MgRRUVFOV3/5HwPPfSQFi1apEWLFtnDRWPat2+vAQMG6F//+leD9f3nP/+pL7/8Ut27d7dvo0mTJkk61/ehY8eOKi8vd1vOJZdcotraWn3xxRf1Xjt69Kg6dOjQ4HYqKirSlVdeqZ49e2rTpk31Orw5credPNkX6enpatOmjX27nF9GWFhYk5flyq5duzRo0CDFxsY6jb/44oslndvm59f36NGj6tKli1flrVixQtK56xW409i+OJ+379lAfS4a+oy6W+b507Vp08aj+nqirh6uOhf6Y18kJiY2az2+//3va8+ePaqtrXUav3v3bknS4MGD683T0Hrs2rVL0v+95+t06NBBffr0qdf/xHE9/P359qYMX3xPBWIdfKGur0jdfq9TVlamQ4cOKTk52e/f5+4EXRjp3r278vLy6g0TJkxQdHS08vLy9Oijj0r6vyDyxRdfaNOmTRo2bFiTyqi7aNK///3vRqddvXq1JGnEiBH1Xvviiy80aNCgBud95JFHtGjRIt1///168MEHm1Q36Vwg2717t/r06dNgfXNycupto6eeekqStGjRIuXl5TX6ZsnLy1ObNm3qtSR98803OnXqlL2j7fnbadeuXbryyiuVnJyszZs3q2PHjm7LcbedPNkXBQUFOnv2rH27nF9GXUfnpizLlaSkJH388cf2FqY627ZtkyQlJyc71bduO7l7DzSkurpaa9as0SWXXOLyx6JOY/vCFW/fs4H6XNTd0fvtt992Gr9hw4YGl1ln7dq1qqqq0ogRIzyqb1MdPXpUb731loYOHVrvzBF/7Yvmrsd1112nEydOKDc312n8iy++qKSkJP3gBz9o8nokJSVJqt+Sc/jwYf3rX/9yeTJBoD7fnpbhq++pQKyDL1x11VWKjo7WqlWrnMavWrVKNptNV111lST/fp+7U/+8zRYuOjpaY8aMqTd+1apVCgsLs7928uRJTZgwQUVFRcrJyVFtba3TB6hr16763ve+57KMumVs377d/i/tpZde0rp163T11VerZ8+eOnbsmF577TW98soruvnmm3XhhRc6LePs2bP6xz/+odtuu81lGU888YQeeOABXXXVVbr66qvrfbhHjBih8vJyjRs3TjfccIP69u2rmJgY/etf/9LTTz+t6upqe4BxVd+hQ4c2uA3T0tKctuEdd9yhuLg4XXLJJUpISNChQ4f02muv6dVXX9U999xjPx2tTl1dp06dqjVr1jiVu3fvXl155ZWSpMcee0yfffaZPvvsM/u83/ve95yW19h2crVub731lp5//nn9+Mc/Vs+ePXX69GkVFhYqJydHffr0qdeSUFfGz372Mz3//PNOy5KkTz75RJ988omkc/8Sqqqq7FepHTRokP2DNWfOHF177bUaN26c5s6dqy5dumj79u3Kzs7WoEGDNHHiRB04cMBe37oWkSuuuKLJZdR54403dOTIkUZbRdztC1+/ZwPxuZCk8ePHa9KkSXr44Yd19uxZjRgxQoWFhXrooYf0ox/9SJdffrm++uor3XDDDbr++uvVp08f2Ww2FRQUKCcnR2lpaZo+fbr9MIS3+/uGG26wH7rs0qWLPvvsMz3xxBM6cOBAvS90f+4LV9vdk/WYOHGixo0bpzvvvFMVFRXq06ePXn75ZW3cuFFr1qyp1yzvbj3+4z/+Qw888IDuvPNOff3117roootUWlqqxx9/XFVVVbr77rs92t++/Hx7UoYvv6f8uQ5vv/22Kisrdfz4cUnn9nndPs7MzFTbtm317bffqqCgQNL/tXq8/fbb6tq1q7p27arRo0dLOnc47v7779evf/1rderUSePHj9eHH36oRYsWafr06ZoyZYqysrL8+n3ulkc9TFqw8zuw7tu3z6kX8/nDtGnT3C5v5MiRJjMz0/5827ZtZuzYsaZ79+4mIiLCtG3b1lx88cVmyZIlLs/Meffdd40ks2PHDpfLHz16tNv6GWPMqVOnzPTp083AgQNNu3btTHh4uElOTjY33nijU+ddV/V1paEOrCtXrjQjR440Xbp0MeHh4aZDhw5m9OjRDV4Y7qabbjLf//73XZb7wgsvuF2vF154waPt5KqMPXv2mJ/85CemZ8+eJjo62kRHR5sBAwaYe+65xxw+fLje/I5luNpODz74YIP1Pb/D2JYtW8z48eNN9+7dTUxMjOnXr5/5r//6L6cL7NWV4bidPCnDmHMXpIqNjW2w530dd/vC1+/ZQJVhjDFVVVXm3nvvNSkpKSY8PNykpqaarKwse6e5I0eOmOuuu8706tXLxMTEmMjISNO3b1+zYMECc+zYsQbra0zT90V2drYZOnSoiY+PN2FhYaZr167muuuuM//4xz9c1tmf+6K579vjx4+b2bNnm+7du5vIyEgzZMiQBs/QcrcexhhTWlpqZs2aZfr06WOio6NNUlKSufrqq822bdsaXQ9XfPn5bmoZvv6e8tc69OzZs8E61nVSrftedzWMHj26XllPP/206devn4mMjDSpqanmwQcftF/YLBDf5w0JmTDia2vXrjVhYWHm66+/9mr+G2+80Vx66aU+rlXDmlvfpiovLzexsbFm+fLlPim3KdvJl2UEYjvVlRETE2PfTv4Q7PsiEELlcxEq6+FKKJQRbJ+Lhli5HoSRBpw9e9aMGDHCzJw50+N5P//8cxMREWHee+89P9TMtebU1xOLFi0yAwcOtJ+2FYjt5MsyArGdzp49a5KTk03Hjh09Pr3NE8G+LwIhVD4XobIeroRCGcH2uWiIlesRdB1YA8Vms+n5559XUlKSy7vgulNcXKxnn31Wl19+uZ9qV19z6uuJuLg4rVq1yn41x0BsJ1+WEYjtZLPZ9J//+Z+6/vrr/XbpcSn490UghMrnIlTWw5VQKCPYPhcNsXI9bMacd7EJAACAAKJlBAAAWIowAgAALEUYAQAAliKMAAAASxFGAACApQgjAADAUoQRAABgKcIIAACw1P8HEIjn2tARqQQAAAAASUVORK5CYII=",
+      "text/plain": [
+       "<Figure size 640x480 with 1 Axes>"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "dend = dendrogram(link_method,\n",
+    "                  truncate_mode = 'lastp',\n",
+    "                  p = 20,\n",
+    "                  labels = labelList,\n",
+    "                  show_contracted = True\n",
+    "                 )"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "65db0384-8201-4612-9407-cb6c1e461e4b",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
